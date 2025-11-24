@@ -117,7 +117,7 @@ bool token_ends_a_sentence(char *token) {
 /// Uses \c tokens and \c tokens_size.
 size_t random_token_id_that_starts_a_sentence() {
   size_t count = 0;
-  char tokens_with_capital_letter[tokens_size];
+  size_t tokens_with_capital_letter[tokens_size];
   for (size_t i = 0; i < tokens_size; ++i) {
     if (isupper(tokens[i][0])) {
       tokens_with_capital_letter[count++] = i;
@@ -159,7 +159,7 @@ char *generate_sentence(char *sentence, size_t sentence_size) {
     size_t length_of_next_word = strlen(next_word);
     sentence_len_next = strlen(sentence) + length_of_next_word;
 
-    if (sentence_len_next < sentence_size - 1) {
+    if (sentence_len_next > sentence_size - 1) {
       break;
     }
 
